@@ -1,0 +1,83 @@
+PROJECT: Auth E2E Test Platform
+GOAL: Build one small web app + one reliable E2E test suite + CI that runs on every PR.
+This project is meant to prove you can do QA Automation / SDET work.
+
+WHAT YOU ARE BUILDING (from scratch)
+1) A tiny “auth demo” web app (simple UI, not pretty)
+   Pages / flows:
+   - /login (email + password)
+   - /dashboard (protected page)
+   - /logout (button on dashboard)
+   - /forgot-password (request reset)
+   - /reset-password (set new password)
+   Core behavior:
+   - If not logged in and you go to /dashboard -> you get redirected to /login
+   - After login -> you land on /dashboard
+   - Refresh page -> you stay logged in (session persists)
+   - Logout -> session clears and /dashboard redirects to /login
+   - Forgot/reset flow works in a fake way (no real email needed)
+
+2) One “realistic enough” auth backend (can be mocked/simple)
+   You can do this with:
+   - in-memory users (hardcoded), or
+   - a simple API route that returns tokens, or
+   - fake JWT stored in cookie/localStorage
+   The point is: the app behaves like real auth so tests are meaningful.
+
+3) E2E tests (this is the main deliverable)
+   Pick one primary framework (Playwright is recommended).
+   Write tests for:
+   - Unauthenticated redirect: /dashboard -> /login
+   - Successful login: login -> dashboard shows user state
+   - Invalid login: wrong password -> error shown
+   - Session persistence: login -> refresh -> still on dashboard
+   - Logout: logout -> cannot access dashboard anymore
+   - Password reset (optional): request reset -> reset page -> login with new password works
+
+4) Make the tests reliable (this is what gets you hired)
+   Rules:
+   - No random timeouts or “sleep” everywhere
+   - Use stable selectors (data-testid)
+   - Reset state between tests (clear storage/cookies)
+   - Tests must pass locally consistently
+
+5) CI (GitHub Actions)
+   Configure it so that on every push/PR:
+   - Install deps
+   - Build the app
+   - Start the app
+   - Run E2E tests
+   - Upload artifacts on failure (screenshots/videos/test logs)
+
+6) “Deep dive” documentation page (like a README inside your website)
+   One page that includes:
+   - What flows are tested
+   - Why auth testing matters
+   - How you made tests stable (selectors, state reset, no sleeps)
+   - Links to key files + a couple commits that show debugging/fixes
+
+WHAT TO AVOID (so you don’t waste time)
+- Don’t add 3 frameworks at once. Start with ONE.
+- Don’t build a fancy UI.
+- Don’t build a dashboard app or analytics.
+- Don’t chase “enterprise” features (Kubernetes, microservices).
+- Don’t add random extra pages. Keep it auth-only.
+
+WHAT “DONE” LOOKS LIKE
+- A recruiter can click your repo and immediately see:
+  - the app runs
+  - tests cover real auth flows
+  - CI runs automatically
+  - failures produce artifacts
+  - documentation explains your decisions
+
+THE SIMPLE EXECUTION ORDER (use this sequence in Cursor)
+Step 1: Scaffold the small app with the auth pages + minimal styling
+Step 2: Add auth logic (token/cookie + protected route redirect)
+Step 3: Add data-testid attributes on key elements
+Step 4: Write Playwright tests for the 5 core scenarios
+Step 5: Make tests stable (selectors/state reset)
+Step 6: Add GitHub Actions workflow + artifacts
+Step 7: Write the deep-dive/README page and link key files/commits
+
+If you follow those steps exactly, you’ll have a job-ready QA Automation portfolio piece.
