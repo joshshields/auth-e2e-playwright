@@ -22,3 +22,7 @@ dist-ssr
 *.njsproj
 *.sln
 *.sw?
+
+# Playwright generated artifacts
+authe2etest/playwright-report/
+authe2etest/test-results/
