@@ -24,5 +24,5 @@ dist-ssr
 *.sw?
 
 # Playwright generated artifacts
-authe2etest/playwright-report/
-authe2etest/test-results/
+app/playwright-report/
+app/test-results/
