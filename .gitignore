@@ -1,5 +1,38 @@
+# Dependencies
+node_modules/
+app/node_modules/
+
+# Build outputs
+dist/
+dist-ssr/
+app/dist/
+app/dist-ssr/
+
+# Environment variables
+*.local
+app/.env*
+.env*
+
+# Playwright generated artifacts
+app/playwright-report/
+app/test-results/
+
+# Test coverage
+coverage/
+app/coverage/
+
+# OS files
+.DS_Store
+Thumbs.db
+
+# Editor directories and files
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
 # Logs
-logs
 *.log
 npm-debug.log*
 yarn-debug.log*
@@ -7,22 +40,5 @@ yarn-error.log*
 pnpm-debug.log*
 lerna-debug.log*
 
-node_modules
-dist
-dist-ssr
-*.local
-
-# Editor directories and files
-.vscode/*
-!.vscode/extensions.json
-.idea
-.DS_Store
-*.suo
-*.ntvs*
-*.njsproj
-*.sln
-*.sw?
-
-# Playwright generated artifacts
-app/playwright-report/
-app/test-results/
+# Cursor (local only)
+.cursor/
